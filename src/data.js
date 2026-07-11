@@ -25,7 +25,7 @@ export const experience = [
     location: "Bangalore, India",
     period: "Jan 2026 — Jun 2026",
     bullets: [
-      "Developed and maintained production Go microservices for Vormir, a clinical AI platform handling high-throughput cohort data queries with strict reliability requirements.",
+      "Developed and maintained production Go microservices for Service responsible for managing creation workflows and dtfferent level of privileged access permissions, a clinical AI platform handling high-throughput cohort data queries with strict reliability requirements.",
       "Implemented Prometheus Summary instrumentation tracking p25/p50/p75/p90/p99 latency across all API endpoints, Elasticsearch fetches, and external bucket storage calls — the team's first structured view of where time was spent.",
       "Identified and fixed a misconfigured p99 quantile error margin (0.099 → 0.001), turning a meaningless estimate into actionable latency data.",
       "Achieved 70% unit test coverage on a core service and grew integration coverage to 58% using Elasticsearch mocking and mitmproxy-based external call simulation.",
@@ -80,7 +80,7 @@ export const education = {
   degree: "B.E., Electrical and Electronics Engineering",
   location: "Coimbatore, India",
   period: "2022 — 2026",
-  gpa: "8.0 / 10.0",
+  gpa: "8.0",
   coursework: ["Data Structures & Algorithms", "OOP", "Computer Networks", "DBMS", "Operating Systems"],
 };
 
