@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --ink: #0B0E14;
+  --panel: #12161F;
+  --panel-2: #171C27;
+  --hairline: #232A38;
+  --hairline-strong: #303A4C;
+
+  --text-primary: #E7E9EE;
+  --text-secondary: #8B93A7;
+  --text-dim: #545D70;
+
+  --amber: #E8A33D;
+  --amber-dim: #3A2E17;
+  --teal: #4FD1AE;
+  --teal-dim: #14332B;
+  --coral: #E8735A;
+  --coral-dim: #3A231D;
+  --blue: #5B9EE8;
+  --blue-dim: #1C2C40;
+
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  background: var(--ink);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background-image:
+    linear-gradient(var(--hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+  background-size: 100% 28px, 28px 100%;
+  background-attachment: fixed;
+  background-position: 0 0, 0 0;
+  opacity: 1;
+}
+
+body::before {
+  content: none;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.font-mono { font-family: var(--font-mono); }
+.font-sans { font-family: var(--font-sans); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* subtle blinking cursor used across the site */
+.caret::after {
+  content: '▍';
+  color: var(--amber);
+  animation: blink 1s steps(1) infinite;
+  margin-left: 2px;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.4s ease-out both; }
+
+/* Custom scrollbars for a premium terminal feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber);
+}
+
+/* CRT Screen Effect & Glow */
+.crt-glow {
+  text-shadow: 0 0 4px rgba(232, 163, 61, 0.4);
+}
+.crt-glow-teal {
+  text-shadow: 0 0 4px rgba(79, 209, 174, 0.4);
+}
+
+/* Subtle CRT screen scanline overlay */
+.crt-screen {
+  position: relative;
+  overflow: hidden;
+}
+.crt-screen::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  background-size: 100% 4px, 6px 100%;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
